@@ -1,0 +1,37 @@
+author: Binarly (sam@binarly.io)
+description: fixup patterns
+constraints:
+  all:
+  - arch: x86:LE:32
+  - platform: posix
+functions:
+- name: get_pc_thunk_ax
+  patterns:
+    - 8b 04 24 c3
+  fixup: |
+    EAX = *ESP;
+    ESP = ESP + 4;
+- name: get_pc_thunk_bx
+  patterns:
+    - 8b 1c 24 c3
+  fixup: |
+    EBX = *ESP;
+    ESP = ESP + 4;
+- name: get_pc_thunk_cx
+  patterns:
+    - 8b 0c 24 c3
+  fixup: |
+    ECX = *ESP;
+    ESP = ESP + 4;
+- name: get_pc_thunk_dx
+  patterns:
+    - 8b 14 24 c3
+  fixup: |
+    EDX = *ESP;
+    ESP = ESP + 4;
+- name: get_pc_thunk_si
+  patterns:
+    - 8b 34 24 c3
+  fixup: |
+    ESI = *ESP;
+    ESP = ESP + 4;
